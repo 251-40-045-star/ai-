@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroGrid: Adaptive AI Duel — Project 6 (DIU MCT)</title>
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <header class="game-top">
+    <div>
+      <span class="pill">CO2 + CO3 • Intelligent Browser Game</span>
+      <h1>NeuroGrid: <span>Adaptive AI Duel</span></h1>
+    </div>
+    <div class="top-controls">
+      <button type="button" id="soundToggle" class="btn-sec">Sound: ON</button>
+      <button type="button" id="restartBtn" class="btn-pri">New Match</button>
+    </div>
+  </header>
+
+  <main class="arena-layout">
+    <section class="board-panel">
+      <div class="hud-bar">
+        <div class="hud-stat"><span>Player Score</span><strong id="playerScore">0</strong></div>
+        <div class="hud-stat"><span>AI Score</span><strong id="aiScore">0</strong></div>
+        <div class="hud-stat"><span>Turn</span><strong id="turnCount">0 / 30</strong></div>
+        <div class="hud-stat"><span>Best Score</span><strong id="bestScore">0</strong></div>
+      </div>
+
+      <div id="gridBoard" class="grid-board" role="grid" aria-label="6 by 6 Tactical Grid"></div>
+
+      <div class="controls-row">
+        <p class="hint">Use <strong>Arrow Keys / WASD</strong> or click an adjacent highlighted tile to move. Collect ⚡ Energy (+15) &amp; 🛡️ Shield (AI flees for 3 turns)!</p>
+        <div class="dpad" aria-label="Touch Directional Pad">
+          <button type="button" data-dir="UP">▲</button>
+          <div class="dpad-mid">
+            <button type="button" data-dir="LEFT">◀</button>
+            <button type="button" data-dir="WAIT">●</button>
+            <button type="button" data-dir="RIGHT">▶</button>
+          </div>
+          <button type="button" data-dir="DOWN">▼</button>
+        </div>
+      </div>
+
+      <div id="gameBanner" class="game-banner hidden" role="status"></div>
+    </section>
+
+    <aside class="ai-telemetry">
+      <h2>AI Brain Telemetry (CO3)</h2>
+      <p class="sub">Real-time Markov transition predictor + heuristic intercept engine adapting to your moves.</p>
+
+      <div class="tele-card">
+        <span>Current AI Strategy</span>
+        <strong id="aiStrategy">Balanced Patrol</strong>
+      </div>
+      <div class="tele-card">
+        <span>Predicted Next Player Move</span>
+        <strong id="aiPrediction">Learning...</strong>
+        <div class="conf-bar"><div id="confFill" style="width: 25%"></div></div>
+        <small id="confLabel">Pattern Confidence: 25%</small>
+      </div>
+      <div class="tele-card">
+        <span>Adaptive Intelligence Level</span>
+        <strong id="aiLevel">Tier 1 — Observing</strong>
+      </div>
+      <div class="tele-card">
+        <span>Shield Status</span>
+        <strong id="shieldStatus">Inactive</strong>
+      </div>
+
+      <div class="log-box">
+        <h3>Decision Log</h3>
+        <ul id="aiLog">
+          <li>AI initialized Markov transition matrix.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/ai-game.js"></script>
+</body>
+</html>
